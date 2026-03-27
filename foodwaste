@@ -1,0 +1,31 @@
+import java.net.*;
+import java.io.*;
+import java.util.Scanner;
+
+public class Main {
+
+    public static void main(String[] args) throws Exception {
+
+        Scanner bot = new Scanner(System.in);
+
+        System.out.println("Enter a food:");
+        String food = bot.nextLine();
+
+        String urlString =
+        "https://world.openfoodfacts.org/cgi/search.pl?search_terms="
+        + food +
+        "&search_simple=1&json=1";
+
+        URL url = new URL(urlString);
+        BufferedReader reader = new BufferedReader(
+                new InputStreamReader(url.openStream()));
+
+        String line;
+
+        while ((line = reader.readLine()) != null) {
+            System.out.println(line);
+        }
+
+        reader.close();
+    }
+}
